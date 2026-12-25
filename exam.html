@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Gestionnaire d'Inscription</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial;
+}
+
+body {
+  padding: 20px;
+  color: #831843;
+  background: #fdf2f8;
+}
+
+.wrap {
+  max-width: 1200px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #9d174d;
+}
+
+.logo span {
+  color: #ec4899;
+}
+
+nav {
+  display: flex;
+  gap: 14px;
+}
+
+nav a {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fbcfe8, #ec4899 70%);
+  box-shadow: 0 0 22px #f9a8d4;
+  animation: float 3s ease-in-out infinite;
+  transition: 0.3s;
+}
+
+nav a:nth-child(2) {
+  background: radial-gradient(circle at 30% 30%, #fde2f3, #f472b6 70%);
+  animation-delay: 0.5s;
+}
+
+nav a:nth-child(3) {
+  background: radial-gradient(circle at 30% 30%, #f9a8d4, #db2777 70%);
+  animation-delay: 1s;
+}
+
+nav a:nth-child(4) {
+  background: radial-gradient(circle at 30% 30%, #fce7f3, #e879f9 70%);
+  animation-delay: 1.5s;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 118px;
+  height: 30px;
+  border: 3px solid rgba(236, 72, 153, 0.65);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+}
+
+nav a:hover {
+  transform: scale(1.13) rotate(5deg);
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+.hero {
+  margin: 28px 0;
+  padding: 32px;
+  border-radius: 24px;
+  color: white;
+  background: linear-gradient(90deg, #ec4899, #f472b6, #e879f9);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #f9a8d4;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.card h2 {
+  margin-bottom: 16px;
+  color: #9d174d;
+}
+
+.activities {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.act {
+  background: #fdf2f8;
+  padding: 20px;
+  border-radius: 18px;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid #fbcfe8;
+}
+
+.act.selected {
+  border-color: #ec4899;
+  background: #fce7f3;
+}
+
+.act .icon {
+  font-size: 42px;
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: #ec4899;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.resume {
+  text-align: center;
+}
+
+.resume .num {
+  font-size: 64px;
+  font-weight: bold;
+  color: #ec4899;
+}
+
+label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: bold;
+  color: #9d174d;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 2px solid #fbcfe8;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  color: white;
+  font-size: 16px;
+  background: linear-gradient(90deg, #ec4899, #e879f9);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #fbcfe8;
+}
+
+.del {
+  background: #f43f5e;
+  color: white;
+  padding: 8px 14px;
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .activities {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">
+      📅 Gestionnaire <span>d'Inscription</span>
+    </div>
+    <nav>
+      <a href="#">🏠<br>Accueil</a>
+      <a href="#">🚀<br>Activités</a>
+      <a href="#">👥<br>Participants</a>
+      <a href="#">⭐<br>À propos</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Inscrivez-vous à nos activités ! 🎉</h1>
+    <p>Découvrez nos événements et inscrivez-vous facilement.</p>
+  </section>
+
+  <div class="grid">
+    <div>
+
+      <section class="card">
+        <h2>⭐ Nos Activités</h2>
+        <div class="activities">
+          <div class="act" onclick="choisir(this,'Festival du Film')">
+            <div class="icon">🎬</div>
+            <h3>Festival du Film</h3>
+            <small>📅 12 Janvier 2027</small>
+            <br>
+            <span class="tag">Culture</span>
+          </div>
+          <div class="act" onclick="choisir(this,'Tournoi de Jeux')">
+            <div class="icon">🏆</div>
+            <h3>Tournoi de Jeux</h3>
+            <small>📅 25 Janvier 2027</small>
+            <br>
+            <span class="tag">Sport</span>
+          </div>
+          <div class="act" onclick="choisir(this,'Concert Live')">
+            <div class="icon">🎵</div>
+            <h3>Concert Live</h3>
+            <small>📅 02 Février 2027</small>
+            <br>
+            <span class="tag">Musique</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>✏️ Formulaire d'inscription</h2>
+        <label>Nom complet :</label>
+        <input id="nom" placeholder="👤 Votre nom...">
+        <label>Âge :</label>
+        <input id="age" type="number" placeholder="🎂 Votre âge...">
+        <label>Activité :</label>
+        <select id="activite">
+          <option value="">Choisir une activité...</option>
+          <option>Festival du Film</option>
+          <option>Tournoi de Jeux</option>
+          <option>Concert Live</option>
+        </select>
+        <button class="btn" onclick="inscrire()">✓ S'inscrire</button>
+      </section>
+
+    </div>
+
+    <div>
+
+      <section class="card resume">
+        <h2>📊 Résumé</h2>
+        <div style="font-size: 45px;">👥</div>
+        <div class="num" id="total">0</div>
+        <p>Inscription(s) au total</p>
+      </section>
+
+      <section class="card">
+        <h2>🔍 Rechercher un participant</h2>
+        <input id="search" placeholder="Entrez un nom..." onkeyup="chercher()">
+      </section>
+
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>☰ Liste des inscriptions</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nom</th>
+          <th>Âge</th>
+          <th>Activité</th>
+          <th>Date d'inscription</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="liste"></tbody>
+    </table>
+  </section>
+
+</div>
+
+<script>
+let inscriptions = [];
+
+function choisir(el, nom) {
+  document.querySelectorAll(".act").forEach(a => a.classList.remove("selected"));
+  el.classList.add("selected");
+  document.getElementById("activite").value = nom;
+}
+
+function inscrire() {
+  let nom = document.getElementById("nom").value.trim();
+  let age = document.getElementById("age").value;
+  let act = document.getElementById("activite").value;
+  if (!nom || !age || !act) return alert("⚠️ Remplis tous les champs !");
+  let date = new Date().toLocaleString("fr-FR");
+  inscriptions.push({nom, age, act, date});
+  afficher();
+  document.getElementById("nom").value = "";
+  document.getElementById("age").value = "";
+}
+
+function afficher() {
+  document.getElementById("liste").innerHTML = inscriptions.map((p,i) =>
+    `<tr><td>${i+1}</td><td>${p.nom}</td><td>${p.age}</td><td><span class="tag">${p.act}</span></td><td>${p.date}</td><td><button class="del" onclick="supprimer(${i})">🗑 Supprimer</button></td></tr>`).join("");
+  document.getElementById("total").textContent = inscriptions.length;
+}
+
+function supprimer(i) {
+  inscriptions.splice(i,1);
+  afficher();
+}
+
+function chercher() {
+  let mot = document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll("#liste tr").forEach(tr =>
+    tr.style.display = tr.textContent.toLowerCase().includes(mot) ? "" : "none");
+}
+</script>
+</body>
+</html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
